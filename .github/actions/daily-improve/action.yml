@@ -55,7 +55,7 @@ runs:
           Read CLAUDE.md first. Its rules win over anything here.
 
           1. Run `desloppify scan --path .`, then loop: `desloppify next` → fix it properly → resolve → `desloppify next`.
-          2. Fix at most ${{ inputs.max_fixes }} issues. Stop earlier at strict score ${{ inputs.target_score }}, or when only items needing a human decision are left. Skip those.
+          2. Fix at most ${{ inputs.max_fixes } issues. Stop earlier at strict score ${{ inputs.target_score }}, or when only items needing a human decision are left. Skip those.
           3. After each fix, run the feedback loops from CLAUDE.md (tests, lint, format). If they fail and you can't fix it, revert that fix with `git restore .` and move on.
           4. Commit each fix on its own: `git add -A && git commit -m "<what and why>"`. Never commit `.desloppify/`, `.env` or secrets.
           5. Terms in GLOSSARY.md are canonical: never rename them. ADRs are settled: don't change them. Don't game the score with cosmetic changes.

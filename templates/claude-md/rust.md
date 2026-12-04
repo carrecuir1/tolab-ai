@@ -18,3 +18,6 @@ Two levels. Pocock's skills decide how code is written; desloppify checks the re
 - Health pass (full scan with subjective review): only on a `desloppify/*` branch, in its own session, never mid-feature. Target strict score: 95.
 - Never game the score with cosmetic changes.
 - `.desloppify/` is local state, never commit it.
+
+## Git
+- probe
