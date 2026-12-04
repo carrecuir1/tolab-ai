@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install actionlint
+        run: bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.7/scripts/download-actionlint.bash) 1.7.7
+      # actionlint has no mode for action.yml, so each composite action's steps are linted as a workflow job.
+      - name: Wrap composite actions as workflows
+        run: |
+          mkdir -p "$RUNNER_TEMP/actions"
+          for f in .github/actions/*/action.yml; do
+            name=$(basename "$(dirname "$f")")
+            yq '{"on": {"workflow_call": {"inputs": (.inputs // {} | map_values({"type": "string"}))}},
+                 "jobs": {"action": {"runs-on": "ubuntu-latest", "steps": .runs.steps}}}' "$f" \
+              > "$RUNNER_TEMP/actions/$name.yml"
+          done
+      - name: actionlint
+        run: ./actionlint -color .github/workflows/*.yml templates/github/*.yml "$RUNNER_TEMP"/actions/*.yml
+
+  psscriptanalyzer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          Invoke-ScriptAnalyzer -Path . -Recurse -EnableExit
+
+  template-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Global rules have one source (claude/CLAUDE.md); a template repeating a heading has drifted from it.
+      - name: No template repeats a global heading
+        run: |
+          dups=$(comm -12 <(grep -h '^## ' claude/CLAUDE.md | sort -u) <(grep -h '^## ' templates/claude-md/*.md | sort -u))
+          if [ -n "$dups" ]; then
+            echo "::error::templates/claude-md repeat headings from claude/CLAUDE.md:"
+            echo "$dups"
+            grep -n -F -x -f <(echo "$dups") templates/claude-md/*.md
+            exit 1
+          fi

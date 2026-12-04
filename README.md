@@ -55,6 +55,14 @@ scripts/            per-repo setup
 - **New stack:** add `templates/claude-md/<stack>.md` and the name to `init-repo.ps1`'s `-Stack` list.
 - **New skill:** see [plugins/tolab/skills/](plugins/tolab/skills/README.md).
 
+## CI
+
+Every push and PR runs `.github/workflows/ci.yml`:
+
+- `actionlint` on the workflows, `templates/github/` and the composite actions' steps.
+- `PSScriptAnalyzer` on every `*.ps1`.
+- Template drift: no `templates/claude-md/*.md` may repeat a `## ` heading from `claude/CLAUDE.md`. Global rules have one source.
+
 ## Rules
 
 No secrets committed, nothing project- or person-specific, each tool installed only once.
