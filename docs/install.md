@@ -5,7 +5,7 @@
 .\install.ps1                                   # once per machine
 <path-to>\tolab-ai\scripts\init-repo.ps1 -Stack rust   # once per repo (rust | typescript | godot-gdext)
 ```
-`install.ps1` does the machine steps below, plus Ponytail, the tolab plugin and the global `CLAUDE.md`.
+`install.ps1` does the machine steps below (Claude Code, Desloppify, Ponytail, the tolab plugin, Skill Creator, Playwright MCP, Archify) and links the global `CLAUDE.md`.
 `init-repo.ps1` does per-repo steps 2–4 and 6. You still run step 5 (setup skills) and step 7 (first scan) yourself.
 
 The manual steps stay here for reference.
@@ -32,10 +32,35 @@ claude plugin install ponytail@ponytail
 claude plugin marketplace add <path-to>\tolab-ai
 claude plugin install tolab@tolab-ai
 ```
+5 - Install Skill Creator and Playwright MCP (Anthropic's official plugin marketplace)
+```powershell
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install skill-creator@claude-plugins-official
+claude plugin install playwright@claude-plugins-official
+```
+6 - Install Archify (diagrams), user-wide
+```powershell
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
+```
+`archify-pr` only offers a diagram for big diffs when you prepare a PR. To keep just `/archify`, see the [Archify README](https://github.com/tt-a1i/archify).
+
+7 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
 
 > [!NOTE]
 > **Copilot instead of Claude Code**
 > Both skill sets also support GitHub Copilot CLI. Use `desloppify update-skill copilot` and pick Copilot in the `npx skills` installer.
+
+## Per project, when needed
+Python libraries, installed in the project's own virtual environment, not machine-wide.
+
+- **PyMuPDF**: local PDF rendering, inspection and crops (schematics, datasheets). AGPL v3: fine for your own and open-source projects, check the license before shipping it in closed code.
+  ```powershell
+  pip install --upgrade pymupdf
+  ```
+- **MarkItDown** (optional): documents to Markdown for extraction and indexing.
+  ```powershell
+  pip install 'markitdown[all]'
+  ```
 
 ## Per repo
 1 - Open a terminal at the repo root
@@ -86,6 +111,10 @@ npx skills@latest update
 pip install --upgrade "desloppify[full]"
 desloppify update-skill claude
 claude plugin update ponytail@ponytail
+claude plugin update skill-creator@claude-plugins-official
+claude plugin update playwright@claude-plugins-official
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
+claude update   # also updates /doctor prompt-audit and the claude-api audits
 claude plugin update tolab@tolab-ai
 ```
 

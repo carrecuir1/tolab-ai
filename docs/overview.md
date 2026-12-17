@@ -15,6 +15,7 @@ An AI coding setup: **Matt Pocock's skills** for the process, **Desloppify** for
 /implement + /tdd → desloppify gate → /code-review → /pr   (can run AFK)
         ↓
 /retro every session
+/doctor prompt-audit after each new model
 /improve-codebase-architecture every few days
 desloppify health pass before a release / when it feels messy
         ↓
@@ -26,6 +27,7 @@ Context getting long → `/handoff` to a fresh session.
 - [Install](install.md): one-time machine setup + per-repo setup
 - [Workflow](workflow.md): how a feature actually goes, step by step
 - [Skills cheat sheet](skills-cheat-sheet.md): every command
+- [Unhobbling](unhobbling.md): audits and checklist to drop rules newer models don't need
 - [CLAUDE.md templates](../templates/claude-md/): block to paste in every repo
 
 ## Links
@@ -34,3 +36,4 @@ Context getting long → `/handoff` to a fresh session.
 [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (only official source; also `@dietrichgebert/ponytail` on npm)
 [Matt Pocock: Full Walkthrough, Workflow for AI Coding](https://ai.engineer/talks/ai-coding-workflow)
 [AI Hero](https://www.aihero.dev/)
+[Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (Anthropic)

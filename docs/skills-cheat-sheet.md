@@ -66,3 +66,32 @@ Score: ~98+ ≈ what a seasoned engineer would call well built. Strict score als
 
 Default mode without the command: `PONYTAIL_DEFAULT_MODE` env var or `~/.config/ponytail/config.json`.
 
+## Audits (ship with Claude Code)
+| Command                        | What it does                                                        | When                        |
+| :----------------------------- | :------------------------------------------------------------------ | :-------------------------- |
+| `/doctor prompt-audit`         | Report + proposed diff for dated rules in `CLAUDE.md`, skills, commands | After a new model, or agent feels over-constrained |
+| `/claude-api prompt-audit`     | Same, for prompts and tool descriptions of an agent you built        | Your own agents             |
+| `/claude-api harness-audit`    | Agent loop code: limits, tools, context, sub-agents, budgets         | Your own agents             |
+
+Nothing is changed unless you ask. Checklist and what to keep: [unhobbling](unhobbling.md).
+
+## Skill Creator
+| Command           | What it does                                                                          | When                         |
+| :---------------- | :------------------------------------------------------------------------------------ | :--------------------------- |
+| `/skill-creator`  | Create or improve a skill, run evals, benchmark versions (pass rate, time, tokens), tune its description | New tolab skill, or one that misfires |
+
+## Archify
+| Ask                                                       | What you get                                            |
+| :-------------------------------------------------------- | :------------------------------------------------------ |
+| `/archify` or "Use Archify to diagram …"                  | Architecture, sequence, data-flow, ERD… diagram as HTML  |
+| "Use Archify Code Analysis on this repository"            | Diagnosis: dependency cycles, coupling, hotspots        |
+| While preparing a PR (`archify-pr`)                       | Offers a walkthrough diagram for big diffs only          |
+
+## Playwright MCP
+Ask in plain words ("open the local build, approve the first item, check it shows as approved"). The agent drives a real browser with the `browser_*` tools. Point it at a local build to keep the check offline.
+
+## Libraries (per project, used by the agent through scripts)
+| Library      | Typical use                                                                   |
+| :----------- | :---------------------------------------------------------------------------- |
+| PyMuPDF      | `pymupdf.open(path)`, render a page to PNG, search text, crop a region as evidence |
+| MarkItDown   | `markitdown file.pdf > file.md`: documents to Markdown for reading and indexing |

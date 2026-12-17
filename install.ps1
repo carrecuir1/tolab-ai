@@ -2,9 +2,10 @@
 .SYNOPSIS
   One-time machine setup for tolab-ai. Safe to re-run.
 .DESCRIPTION
-  Installs Claude Code (if missing), Desloppify, Ponytail, this repo's tolab plugin,
-  and links the global CLAUDE.md. Pocock's skills are installed per repo by
-  scripts\init-repo.ps1, not here.
+  Installs Claude Code (if missing), Desloppify, Ponytail, Skill Creator, Playwright MCP,
+  Archify, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
+  installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
+  per-project Python libraries, installed by hand (see third-party\README.md).
 #>
 $ErrorActionPreference = 'Stop'
 $Repo = $PSScriptRoot
@@ -30,6 +31,14 @@ Step 'Desloppify'
 Step 'Ponytail (official source only: DietrichGebert/ponytail)'
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
+
+Step 'Anthropic official plugins: Skill Creator, Playwright MCP'
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install skill-creator@claude-plugins-official
+claude plugin install playwright@claude-plugins-official
+
+Step 'Archify (diagrams skill, official source: tt-a1i/archify)'
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
 
 Step 'tolab skills (this repo as a local marketplace)'
 claude plugin marketplace add $Repo

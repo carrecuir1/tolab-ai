@@ -10,6 +10,12 @@ A reproducible setup for coding with an AI agent (Claude Code): a process for ev
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) | The process for each change: grill → spec → tickets → TDD → review → PR | Per repo, `scripts/init-repo.ps1` (`npx skills`) |
 | [Desloppify](https://github.com/peteromallet/desloppify) | Code health at two levels: a gate on every ticket (the score must not drop before a commit) and a full health pass between features | `install.ps1` (CLI) + `init-repo.ps1` (agent skill) |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Always-on "laziest senior dev" mindset that keeps the agent from over-building | `install.ps1` (plugin) |
+| Harness and prompt audits | `/doctor prompt-audit` and `/claude-api prompt-audit \| harness-audit` find rules and harness code newer models no longer need. Checklist: [unhobbling](docs/unhobbling.md) | Ships with Claude Code (`claude update`) |
+| [Skill Creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Benchmark and improve skills with evals, then tune them | `install.ps1` (plugin) |
+| [Archify](https://github.com/tt-a1i/archify) | Architecture and flow diagrams from a codebase or plan, plus an architecture diagnosis | `install.ps1` (skill) |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Real-browser checks of review and approval flows, offline against a local build | `install.ps1` (plugin) |
+| [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
+| [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
 | **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
@@ -22,8 +28,9 @@ Third-party tools are never copied in, only referenced with their source: [third
 - **Desloppify** checks *what* came out: a fast scan before every commit, plus a full pass now and then, because a messy codebase makes the agent worse.
 - **Ponytail** stays on in the background. Drop it to `lite` if it pulls against Desloppify or `/tdd`.
 - **CLAUDE.md** holds the rules every agent session follows.
+- **The audits** keep all of the above lean: after each new model, run them and drop the rules it no longer needs ([unhobbling](docs/unhobbling.md)).
 
-Details: [overview](docs/overview.md) · [workflow](docs/workflow.md) · [cheat sheet](docs/skills-cheat-sheet.md) · [install](docs/install.md)
+Details: [overview](docs/overview.md) · [workflow](docs/workflow.md) · [cheat sheet](docs/skills-cheat-sheet.md) · [install](docs/install.md) · [unhobbling](docs/unhobbling.md)
 
 ## Setup
 
