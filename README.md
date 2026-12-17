@@ -1,6 +1,8 @@
 # tolab-ai
 
-A reproducible setup for coding with an AI agent (Claude Code): a process for every change, an automatic code-health check, and a few generic skills. Clone it, run one script per machine and one per repo.
+A reproducible setup for coding with Claude Code or Codex: a process for every change, an automatic code-health check, and a few generic skills. Clone it, run one script per machine and one per repo.
+
+For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Claude installation below stays independent.
 
 ## What's in it
 
