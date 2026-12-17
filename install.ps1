@@ -6,12 +6,45 @@
   Archify, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
   installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
   per-project Python libraries, installed by hand (see third-party\README.md).
+.PARAMETER Codex
+  Install only the local-qwen skill for this user's Codex sessions.
 #>
+param([switch]$Codex)
+
 $ErrorActionPreference = 'Stop'
 $Repo = $PSScriptRoot
 
 function Test-Cmd($name) { [bool](Get-Command $name -ErrorAction SilentlyContinue) }
 function Step($msg) { Write-Host "`n== $msg" -ForegroundColor Cyan }
+
+if ($Codex) {
+    $Source = Join-Path $Repo 'plugins/tolab/skills/local-qwen'
+    $Target = Join-Path $HOME '.agents/skills/local-qwen'
+    function Assert-LocalSkill($Directory) {
+        foreach ($File in 'SKILL.md', 'scripts/ask-local.ps1') {
+            if (-not (Test-Path -LiteralPath (Join-Path $Directory $File) -PathType Leaf)) {
+                throw "Incomplete local-qwen installation at $Directory. Missing $File."
+            }
+        }
+    }
+    if (Test-Path -LiteralPath $Target) {
+        Assert-LocalSkill $Target
+        Write-Host "Keeping existing skill at $Target. Compare it with $Source before updating."
+        return
+    }
+    New-Item -ItemType Directory -Force (Split-Path $Target) | Out-Null
+    $Staging = New-Item -ItemType Directory -Path (Join-Path $HOME '.agents') -Name ([IO.Path]::GetRandomFileName())
+    try {
+        $Copy = Join-Path $Staging.FullName 'local-qwen'
+        Copy-Item -LiteralPath $Source -Destination $Copy -Recurse
+        Assert-LocalSkill $Copy
+        [IO.Directory]::Move($Copy, $Target)
+    } finally {
+        Remove-Item -LiteralPath $Staging.FullName -Recurse -Force
+    }
+    Write-Host "Installed local-qwen at $Target. Start a fresh Codex session."
+    return
+}
 
 Step 'Checking requirements'
 if (-not (Test-Cmd git))  { throw 'git not found. Install Git for Windows.' }

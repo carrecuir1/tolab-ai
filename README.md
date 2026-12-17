@@ -16,6 +16,7 @@ A reproducible setup for coding with an AI agent (Claude Code): a process for ev
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Real-browser checks of review and approval flows, offline against a local build | `install.ps1` (plugin) |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
 | [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
+| [local-qwen](#local-qwen) | Draft small text jobs with Qwen4 on your PC | Included in the tolab plugin for Claude Code. Run `install.ps1 -Codex` for Codex. |
 | **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
@@ -42,6 +43,24 @@ Requirements: Windows + PowerShell, git, GitHub CLI (`gh`), Node.js LTS, Python 
 ```
 
 Then in the project: `claude`, then `/setup-matt-pocock-skills`.
+
+## local-qwen
+
+Start your own llama.cpp server with model alias `qwen4` at `http://127.0.0.1:8080`. The skill never starts it. For Claude Code, the normal installer includes the skill. Existing plugin users can run `claude plugin update tolab@tolab-ai`. For Codex, run `.\install.ps1 -Codex` and start a new session. This copies the skill to `~/.agents/skills/local-qwen` and preserves any existing copy.
+
+Set `LOCAL_LLM_KEY` to your server's API key. In Windows, open **Edit environment variables for your account**, add a user variable named `LOCAL_LLM_KEY` and restart the agent so it inherits the value. For the current PowerShell session only, use a masked prompt and launch the agent from that shell.
+
+```powershell
+$env:LOCAL_LLM_KEY = [Net.NetworkCredential]::new('', (Read-Host 'Local API key' -AsSecureString)).Password
+```
+
+Keep the key out of files, prompts, terminal history and Git. Try a small job from this repo in Windows PowerShell 5.1.
+
+```powershell
+.\plugins\tolab\skills\local-qwen\scripts\ask-local.ps1 -Task "Summarize the README in five bullets." -Files "README.md"
+```
+
+Use `local-qwen` for short drafts and summaries. Use `-Format brief` for compact handoffs. Astra and high-effort Opus 5.5 can debug. Astra owns code review and final visual inspection. Qwen can extract exact messages and line references from redacted logs. Astra verifies the original evidence. The [skill instructions](plugins/tolab/skills/local-qwen/SKILL.md) cover limits, fallback behavior and tasks that must stay with the main agent.
 
 ## Layout
 
