@@ -10,7 +10,7 @@ A reproducible setup for coding with an AI agent (Claude Code): a process for ev
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) | The process for each change: grill → spec → tickets → TDD → review → PR | Per repo, `scripts/init-repo.ps1` (`npx skills`) |
 | [Desloppify](https://github.com/peteromallet/desloppify) | Code health at two levels: a gate on every ticket (the score must not drop before a commit) and a full health pass between features | `install.ps1` (CLI) + `init-repo.ps1` (agent skill) |
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Always-on "laziest senior dev" mindset that keeps the agent from over-building | `install.ps1` (plugin) |
-| **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote | `install.ps1` (plugin served from this repo) |
+| **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
 
