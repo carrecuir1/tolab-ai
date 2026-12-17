@@ -16,7 +16,7 @@ A reproducible setup for coding with an AI agent (Claude Code): a process for ev
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Real-browser checks of review and approval flows, offline against a local build | `install.ps1` (plugin) |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
 | [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
-| **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote | `install.ps1` (plugin served from this repo) |
+| **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
 
@@ -61,6 +61,14 @@ scripts/            per-repo setup
 - **Your own setup on top:** keep project-specific tools, MCP servers and personal config in a separate repo whose install script runs this one first. This repo stays generic.
 - **New stack:** add `templates/claude-md/<stack>.md` and the name to `init-repo.ps1`'s `-Stack` list.
 - **New skill:** see [plugins/tolab/skills/](plugins/tolab/skills/README.md).
+
+## CI
+
+Every push and PR runs `.github/workflows/ci.yml`:
+
+- `actionlint` on the workflows, `templates/github/` and the composite actions' steps.
+- `PSScriptAnalyzer` on every `*.ps1`.
+- Template drift: no `templates/claude-md/*.md` may repeat a `## ` heading from `claude/CLAUDE.md`. Global rules have one source.
 
 ## Rules
 
