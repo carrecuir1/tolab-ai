@@ -60,7 +60,7 @@ Keep the key out of files, prompts, terminal history and Git. Try a small job fr
 .\plugins\tolab\skills\local-qwen\scripts\ask-local.ps1 -Task "Summarize the README in five bullets." -Files "README.md"
 ```
 
-Use `local-qwen` for short drafts and summaries. Astra alone handles debugging and code review. Qwen can extract exact messages and line references from redacted logs. Astra verifies the original evidence. The [skill instructions](plugins/tolab/skills/local-qwen/SKILL.md) cover limits, fallback behavior and tasks that must stay with the main agent.
+Use `local-qwen` for short drafts and summaries. Use `-Format brief` for compact handoffs. Astra and high-effort Opus 5.5 can debug. Astra owns code review and final visual inspection. Qwen can extract exact messages and line references from redacted logs. Astra verifies the original evidence. The [skill instructions](plugins/tolab/skills/local-qwen/SKILL.md) cover limits, fallback behavior and tasks that must stay with the main agent.
 
 ## Layout
 
