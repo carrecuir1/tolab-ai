@@ -13,7 +13,7 @@ python .agents/skills/astra/scripts/astra.py doctor
 .\scripts\init-repo.ps1 -Codex -Stack rust -Path C:\src\my-project
 ```
 
-Choose rust, typescript or godot-gdext. Skip initialization for tolab-ai itself. This copies Astra and quiz-me, ignores .desloppify/ and creates AGENTS.md if absent. Existing files and skill folders are preserved. Review the stack commands and merge local rules manually if AGENTS.md existed. The skills are snapshots. Compare upstream before updating. Pocock skills, Archify and other third-party tools need separate installation for Codex. Use Archify when a diagram is needed.
+Choose rust, typescript or godot-gdext. Skip initialization for tolab-ai itself. This copies Astra, io-contract and quiz-me, ignores .desloppify/ and creates AGENTS.md if absent. Existing files and skill folders are preserved. Review the stack commands and merge local rules manually if AGENTS.md existed. The skills are snapshots. Compare upstream before updating. Pocock skills, Archify and other third-party tools need separate installation for Codex. Use Archify when a diagram is needed.
 
 ## Claude delegation
 

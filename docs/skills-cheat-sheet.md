@@ -3,6 +3,7 @@
 ## tolab
 | Command     | What it does                                                         | When                 |
 | :---------- | :------------------------------------------------------------------- | :------------------- |
+| `/io-contract` | Locks every input and output into `docs/contracts/<tool>.md` with tested examples. Runs by itself after grilling | After grilling, before `/to-spec` |
 | `/quiz-me`  | Quizzes you on code the agent wrote, then explains what you got wrong  | After every feature  |
 
 ## Pocock: planning

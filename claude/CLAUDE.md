@@ -5,6 +5,7 @@ Applies to every repo. Repo-specific commands and rules live in each repo's own 
 ## Working
 - Plan in files, not in chat. Specs, tickets, `GLOSSARY.md` and ADRs live in the repo.
 - When grilling settles a decision, write it to the spec issue or an ADR before the session ends. `/clear` keeps only files.
+- When grilling ends on something to build that takes input and produces output, run the `io-contract` skill before `/to-spec` or any code. Nothing is built until its contract is Locked. A locked contract is settled like an ADR: never change it silently.
 - Thin vertical slices. Every change is testable and reviewable alone.
 - Run the repo's feedback loops (test, lint, format) before every commit. All must pass.
 - If context gets long, suggest `/handoff` to a fresh session instead of pushing on.
