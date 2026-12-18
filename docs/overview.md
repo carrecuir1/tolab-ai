@@ -10,7 +10,7 @@ An AI coding setup: **Matt Pocock's skills** for the process, **Desloppify** for
 
 ## The loop
 ```
-/grill-with-docs → /to-spec → /to-tickets          (you in the loop)
+/grill-with-docs → /io-contract → /to-spec → /to-tickets   (you in the loop)
         ↓
 /implement + /tdd → desloppify gate → /code-review → /pr   (can run AFK)
         ↓

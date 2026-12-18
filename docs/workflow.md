@@ -20,11 +20,14 @@
 Answer one question at a time. Terms go to `GLOSSARY.md`, decisions to ADRs.
 Can't decide by talking → `/prototype` (throwaway branch, never merged).
 
+When grilling ends on something that takes input and produces output, the agent runs `/io-contract` (tolab skill) next. It won't finish until every input, output, error and side effect is pinned down with literal examples, and it saves the contract to `docs/contracts/<tool>.md`. Nothing is built until the contract is Locked.
+
 4 - Spec + tickets
 ```
 /to-spec
 /to-tickets
 ```
+The spec embeds or links the contract, and its examples become the first acceptance tests.
 Read the tickets. Fix the HITL / AFK tags before building. Any ticket with a one-way door (can't be undone by a revert: data loss, sending, publishing, see `## One-way doors` in CLAUDE.md) is HITL.
 
 5 - Build

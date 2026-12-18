@@ -19,7 +19,7 @@ try {
 
     $Entries = @('.gitignore')
     if ($Codex) {
-        $Entries += @('AGENTS.md', '.agents', '.agents/skills', '.agents/skills/astra', '.agents/skills/quiz-me')
+        $Entries += @('AGENTS.md', '.agents', '.agents/skills', '.agents/skills/astra', '.agents/skills/io-contract', '.agents/skills/quiz-me')
     }
     foreach ($Entry in $Entries) {
         $Item = Get-Item -LiteralPath (Join-Path (Get-Location) $Entry) -Force -ErrorAction SilentlyContinue
@@ -50,6 +50,7 @@ try {
         Step 'Codex project instructions and skills'
         $Skills = [ordered]@{
             '.agents/skills/astra' = @('SKILL.md', 'scripts/astra.py', 'scripts/astra_snapshot.py', 'scripts/astra_claude.py')
+            'plugins/tolab/skills/io-contract' = @('SKILL.md', 'contract-template.md')
             'plugins/tolab/skills/quiz-me' = @('SKILL.md')
         }
         $Paths = @('AGENTS.md', '.gitignore')

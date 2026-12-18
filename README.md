@@ -19,7 +19,7 @@ For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Cla
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
 | [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
 | [local-qwen](#local-qwen) | Draft small text jobs with Qwen4 on your PC | Included in the tolab plugin for Claude Code. Run `install.ps1 -Codex` for Codex. |
-| **tolab skills** | Generic skills: `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
+| **tolab skills** | Generic skills: `/io-contract` locks a tool's inputs and outputs after grilling, `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
 

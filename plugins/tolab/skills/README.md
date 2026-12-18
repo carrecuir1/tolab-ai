@@ -6,6 +6,9 @@ One folder per skill, each with a `SKILL.md`:
 
 ```
 skills/
+├── io-contract/
+│   ├── SKILL.md      # pins down inputs and outputs after grilling
+│   └── contract-template.md
 └── quiz-me/
     └── SKILL.md      # quizzes you on code the agent wrote
 ```
