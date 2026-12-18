@@ -16,6 +16,16 @@ Applies to every repo. Repo-specific commands and rules live in each repo's own 
 - Terms in `GLOSSARY.md` are canonical. Never rename them.
 - Decisions in ADRs are settled. Propose a new ADR instead of silently changing one.
 
+## Comments
+- Write a comment only when the code can't say why. Never restate what the code does.
+- When you change code, update or delete every comment it makes wrong.
+- Rust: every `unsafe` block has a `// SAFETY:` comment. Update it whenever the block changes.
+
+## Docs
+- Write a `.md` file only when Thomas asks for it or a skill produces it (grilling, `/to-spec`, `io-contract`, ADRs). No other plan, summary or notes files.
+- If a `.md` file seems useful, suggest it to Thomas after the task instead of writing it.
+- Edit existing docs only when your change makes them wrong.
+
 ## One-way doors
 A one-way door is a change a `git revert` can't undo: deleting or rewriting data (destructive migrations, deleting files, records or branches), sending anything (emails, messages, notifications, webhooks), moving money, publishing (releases, public API or file-format changes others depend on), flashing hardware, rotating or revoking secrets. Everything else is a two-way door: reverting fixes it.
 - Call it early. While grilling and in `/to-tickets`, mark every ticket that contains a one-way door as HITL (`ready-for-human`), never AFK.
