@@ -1,7 +1,8 @@
 {
   "hooks": {
     "PostToolUse": [
-      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/journal.py\"" }] }
+      { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/journal.py\"" }] },
+      { "matcher": "Edit|MultiEdit|Write", "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/safety_guard.py\"" }] }
     ],
     "PostToolUseFailure": [
       { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/journal.py\"" }] }

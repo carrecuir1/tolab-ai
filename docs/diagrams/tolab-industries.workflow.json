@@ -111,7 +111,7 @@
       "label": "Forge, staff engineer",
       "sublabel": "Opus 5.5, effort medium",
       "tag": "routes tickets",
-      "detail": "Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, and escalates scope or design questions to Atlas."
+      "detail": "Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, does big structural refactors from a Desloppify health pass, and escalates scope or design questions to Atlas."
     },
     {
       "id": "probe",
@@ -121,7 +121,7 @@
       "label": "Probe, test engineer",
       "sublabel": "Sonnet 5.5, medium (Full: high)",
       "tag": "test plan",
-      "detail": "Writes the test plan from the io-contract, then checks every planned case exists and passes."
+      "detail": "Writes the test plan from the io-contract, then checks every planned case exists and passes. On Full rigor in Rust, runs mutation-test (cargo-mutants) and counts missed mutants as gaps."
     },
     {
       "id": "mold",
@@ -140,7 +140,7 @@
       "label": "Rivet, engineer",
       "sublabel": "Sonnet 5.5, medium (retry: high)",
       "tag": "can't edit tests",
-      "detail": "Implements one ticket until Mold's tests pass. Never edits or deletes those tests; reports doubts to Probe."
+      "detail": "Implements one ticket until Mold's tests pass, and fixes the Desloppify findings it introduced. Never edits or deletes Mold's tests; reports doubts to Probe."
     },
     {
       "id": "ledger",
@@ -150,7 +150,7 @@
       "label": "Ledger, operations",
       "sublabel": "Haiku 5.5, effort low",
       "tag": "tests, CI, log",
-      "detail": "Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in ROUTING_LOG.md."
+      "detail": "Runs tests, linters, git and CI (rust-ci template in Rust repos). Runs the Desloppify scan and reports scores and findings, never fixes. Runs secret-scan (gitleaks) on staged changes before every commit. Logs each finished ticket in ROUTING_LOG.md."
     },
     {
       "id": "warden",
@@ -159,7 +159,8 @@
       "icon": "eye",
       "label": "Warden, reviewer",
       "sublabel": "Opus 5.5, medium (Full: high)",
-      "tag": "fresh context"
+      "tag": "fresh context",
+      "detail": "Reviews in a fresh context against the ticket and io-contract. Does Desloppify's subjective review on Full rigor or below the strict-score target. The tolab hook flags unsafe code edited without a SAFETY comment; Warden checks each one."
     },
     {
       "id": "sentinel",
@@ -169,7 +170,7 @@
       "label": "Sentinel, security",
       "sublabel": "Opus 5.5, medium (Full: high)",
       "tag": "security scans",
-      "detail": "Runs Cloudflare's security-audit diff review and Claude Code's /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups."
+      "detail": "Runs Cloudflare's security-audit diff review and Claude Code's /security-review on the branch, plus a gitleaks history scan on Full rigor. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups."
     },
     {
       "id": "final",
@@ -419,7 +420,8 @@
       "items": [
         "Full rigor: Probe, Warden and Sentinel at high, Atlas reviews last",
         "A ticket that failed once goes back to Rivet at high",
-        "Rivet never edits Mold's tests"
+        "Rivet never edits Mold's tests",
+        "Desloppify: Ledger scans, Rivet fixes, Forge refactors, Warden reviews"
       ]
     }
   ]

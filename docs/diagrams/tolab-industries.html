@@ -7567,11 +7567,12 @@ Licensed under the SIL Open Font License, Version 1.1 (full text above).
 kickoff · Start-of-project skills — Once per repo: /setup-matt-pocock-skills and /git-guardrails-claude-code. Then /tolab:start-project as Atlas: kickoff questions, tool-scout suggestions (skill-vetter before any new install), /grill-me and /io-contract before any ticket.
 atlas · Atlas, director — Grills you, locks each io-contract and writes one ticket brief per ticket with a rigor level. Reads reports only.
 tasks · Tickets — Asked at kickoff and recorded as the repo&#39;s Tickets: line. GitHub issues in the project&#39;s repo are the default. Reports coming back are 150 words or less, Tracer&#39;s 200.
-forge · Forge, staff engineer — Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, and escalates scope or design questions to Atlas.
-probe · Probe, test engineer — Writes the test plan from the io-contract, then checks every planned case exists and passes.
-rivet · Rivet, engineer — Implements one ticket until Mold&#39;s tests pass. Never edits or deletes those tests; reports doubts to Probe.
-ledger · Ledger, operations — Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in ROUTING_LOG.md.
-sentinel · Sentinel, security — Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups.
+forge · Forge, staff engineer — Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, does big structural refactors from a Desloppify health pass, and escalates scope or design questions to Atlas.
+probe · Probe, test engineer — Writes the test plan from the io-contract, then checks every planned case exists and passes. On Full rigor in Rust, runs mutation-test (cargo-mutants) and counts missed mutants as gaps.
+rivet · Rivet, engineer — Implements one ticket until Mold&#39;s tests pass, and fixes the Desloppify findings it introduced. Never edits or deletes Mold&#39;s tests; reports doubts to Probe.
+ledger · Ledger, operations — Runs tests, linters, git and CI (rust-ci template in Rust repos). Runs the Desloppify scan and reports scores and findings, never fixes. Runs secret-scan (gitleaks) on staged changes before every commit. Logs each finished ticket in ROUTING_LOG.md.
+warden · Warden, reviewer — Reviews in a fresh context against the ticket and io-contract. Does Desloppify&#39;s subjective review on Full rigor or below the strict-score target. The tolab hook flags unsafe code edited without a SAFETY comment; Warden checks each one.
+sentinel · Sentinel, security — Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch, plus a gitleaks history scan on Full rigor. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups.
 wrapup · After-project skills — Forge&#39;s final summary suggests 2 to 4 of these with a reason each: /retro, desloppify scan --path ., /improve-codebase-architecture, /quiz-me, the security-audit full audit, /doctor prompt-audit.
 scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and Atlas call the scout MCP server&#39;s read tool, which sends exact files and a precise question to the local model and returns cited lines.</desc>
         <!-- Definitions -->
@@ -7723,7 +7724,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="context" x="486" y="503.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="245">GitHub issues or .tasks/NN.md</text>
         </g>
 
-        <g id="node-forge" data-node-id="forge" data-node-detail="Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, and escalates scope or design questions to Atlas." data-node-label="Forge, staff engineer" tabindex="0" role="button" aria-label="Focus Forge, staff engineer, Opus 5.5, effort medium, Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Opus 5.5, effort medium" data-node-tag="routes tickets" data-node-context="Build loop" data-node-card="">
+        <g id="node-forge" data-node-id="forge" data-node-detail="Runs one ticket at a time, routes it, sets higher effort for Full rigor or a retry, does big structural refactors from a Desloppify health pass, and escalates scope or design questions to Atlas." data-node-label="Forge, staff engineer" tabindex="0" role="button" aria-label="Focus Forge, staff engineer, Opus 5.5, effort medium, Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Opus 5.5, effort medium" data-node-tag="routes tickets" data-node-context="Build loop" data-node-card="">
           <title>Forge, staff engineer · Opus 5.5, effort medium · Build loop · routes tickets</title>
           <rect x="457" y="612" width="280" height="86" rx="8" class="c-mask"/>
           <rect x="457" y="612" width="280" height="86" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
@@ -7735,7 +7736,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="486" y="678" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">routes tickets</text>
         </g>
 
-        <g id="node-probe" data-node-id="probe" data-node-detail="Writes the test plan from the io-contract, then checks every planned case exists and passes." data-node-label="Probe, test engineer" tabindex="0" role="button" aria-label="Focus Probe, test engineer, Sonnet 5.5, medium (Full: high), Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Sonnet 5.5, medium (Full: high)" data-node-tag="test plan" data-node-context="Build loop" data-node-card="">
+        <g id="node-probe" data-node-id="probe" data-node-detail="Writes the test plan from the io-contract, then checks every planned case exists and passes. On Full rigor in Rust, runs mutation-test (cargo-mutants) and counts missed mutants as gaps." data-node-label="Probe, test engineer" tabindex="0" role="button" aria-label="Focus Probe, test engineer, Sonnet 5.5, medium (Full: high), Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Sonnet 5.5, medium (Full: high)" data-node-tag="test plan" data-node-context="Build loop" data-node-card="">
           <title>Probe, test engineer · Sonnet 5.5, medium (Full: high) · Build loop · test plan</title>
           <rect x="457" y="734" width="280" height="86" rx="8" class="c-mask"/>
           <rect x="457" y="734" width="280" height="86" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
@@ -7759,7 +7760,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="486" y="922" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">tests fail first</text>
         </g>
 
-        <g id="node-rivet" data-node-id="rivet" data-node-detail="Implements one ticket until Mold&#39;s tests pass. Never edits or deletes those tests; reports doubts to Probe." data-node-label="Rivet, engineer" tabindex="0" role="button" aria-label="Focus Rivet, engineer, Sonnet 5.5, medium (retry: high), Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Sonnet 5.5, medium (retry: high)" data-node-tag="can&#39;t edit tests" data-node-context="Build loop" data-node-card="">
+        <g id="node-rivet" data-node-id="rivet" data-node-detail="Implements one ticket until Mold&#39;s tests pass, and fixes the Desloppify findings it introduced. Never edits or deletes Mold&#39;s tests; reports doubts to Probe." data-node-label="Rivet, engineer" tabindex="0" role="button" aria-label="Focus Rivet, engineer, Sonnet 5.5, medium (retry: high), Build loop" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Sonnet 5.5, medium (retry: high)" data-node-tag="can&#39;t edit tests" data-node-context="Build loop" data-node-card="">
           <title>Rivet, engineer · Sonnet 5.5, medium (retry: high) · Build loop · can&#39;t edit tests</title>
           <rect x="457" y="978" width="280" height="86" rx="8" class="c-mask"/>
           <rect x="457" y="978" width="280" height="86" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
@@ -7771,7 +7772,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="486" y="1044" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">can&#39;t edit tests</text>
         </g>
 
-        <g id="node-ledger" data-node-id="ledger" data-node-detail="Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in ROUTING_LOG.md." data-node-label="Ledger, operations" tabindex="0" role="button" aria-label="Focus Ledger, operations, Haiku 5.5, effort low, Check and ship" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Haiku 5.5, effort low" data-node-tag="tests, CI, log" data-node-context="Check and ship" data-node-card="">
+        <g id="node-ledger" data-node-id="ledger" data-node-detail="Runs tests, linters, git and CI (rust-ci template in Rust repos). Runs the Desloppify scan and reports scores and findings, never fixes. Runs secret-scan (gitleaks) on staged changes before every commit. Logs each finished ticket in ROUTING_LOG.md." data-node-label="Ledger, operations" tabindex="0" role="button" aria-label="Focus Ledger, operations, Haiku 5.5, effort low, Check and ship" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Haiku 5.5, effort low" data-node-tag="tests, CI, log" data-node-context="Check and ship" data-node-card="">
           <title>Ledger, operations · Haiku 5.5, effort low · Check and ship · tests, CI, log</title>
           <rect x="457" y="1152" width="280" height="100" rx="8" class="c-mask"/>
           <rect x="457" y="1152" width="280" height="100" rx="8" class="c-backend" data-animate="node" style="--step:8" stroke-width="1.5"/>
@@ -7783,7 +7784,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="486" y="1225" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">tests, CI, log</text>
         </g>
 
-        <g id="node-warden" data-node-id="warden" data-node-label="Warden, reviewer" tabindex="0" role="button" aria-label="Focus Warden, reviewer, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="fresh context" data-node-context="Check and ship" data-node-card="">
+        <g id="node-warden" data-node-id="warden" data-node-detail="Reviews in a fresh context against the ticket and io-contract. Does Desloppify&#39;s subjective review on Full rigor or below the strict-score target. The tolab hook flags unsafe code edited without a SAFETY comment; Warden checks each one." data-node-label="Warden, reviewer" tabindex="0" role="button" aria-label="Focus Warden, reviewer, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="fresh context" data-node-context="Check and ship" data-node-card="">
           <title>Warden, reviewer · Opus 5.5, medium (Full: high) · Check and ship · fresh context</title>
           <rect x="457" y="1288" width="280" height="100" rx="8" class="c-mask"/>
           <rect x="457" y="1288" width="280" height="100" rx="8" class="c-backend" data-animate="node" style="--step:9" stroke-width="1.5"/>
@@ -7795,7 +7796,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="486" y="1361" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">fresh context</text>
         </g>
 
-        <g id="node-sentinel" data-node-id="sentinel" data-node-detail="Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups." data-node-label="Sentinel, security" tabindex="0" role="button" aria-label="Focus Sentinel, security, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="security" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="security scans" data-node-context="Check and ship" data-node-card="">
+        <g id="node-sentinel" data-node-id="sentinel" data-node-detail="Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch, plus a gitleaks history scan on Full rigor. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups." data-node-label="Sentinel, security" tabindex="0" role="button" aria-label="Focus Sentinel, security, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="security" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="security scans" data-node-context="Check and ship" data-node-card="">
           <title>Sentinel, security · Opus 5.5, medium (Full: high) · Check and ship · security scans</title>
           <rect x="457" y="1424" width="280" height="106" rx="8" class="c-mask"/>
           <rect x="457" y="1424" width="280" height="106" rx="8" class="c-security" data-animate="node" style="--step:10" stroke-width="1.5"/>
@@ -8247,6 +8248,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <li>Full rigor: Probe, Warden and Sentinel at high, Atlas reviews last</li>
           <li>A ticket that failed once goes back to Rivet at high</li>
           <li>Rivet never edits Mold&#39;s tests</li>
+          <li>Desloppify: Ledger scans, Rivet fixes, Forge refactors, Warden reviews</li>
         </ul>
       </div>
     </div>

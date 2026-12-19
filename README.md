@@ -16,12 +16,16 @@ For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Cla
 | [Skill Creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Benchmark and improve skills with evals, then tune them | `install.ps1` (plugin) |
 | [Archify](https://github.com/tt-a1i/archify) | Architecture and flow diagrams from a codebase or plan, plus an architecture diagnosis | `install.ps1` (skill) |
 | [Security audit](https://github.com/cloudflare/security-audit-skill) | Cloudflare's security review of a change or a whole codebase; the Sentinel agent runs it on every PR | `install.ps1` (skill) |
+| [Devcontainer setup](https://github.com/trailofbits/skills/tree/main/plugins/devcontainer-setup) | Trail of Bits skill that sets up a sandboxed devcontainer for agents | `install.ps1` (plugin) |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanning, used by the tolab `secret-scan` skill and Ledger before each commit | Manual (binary on `PATH`) |
+| [cargo-mutants](https://github.com/sourcefrog/cargo-mutants) | Mutation testing, used by the tolab `mutation-test` skill on Full-rigor Rust work | Manual (`cargo install --locked cargo-mutants`) |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Real-browser checks of review and approval flows, offline against a local build | `install.ps1` (plugin) |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
 | [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
 | [local-qwen](#local-qwen) | Draft small text jobs with Qwen4 on your PC | Included in the tolab plugin for Claude Code. Run `install.ps1 -Codex` for Codex. |
 | **tolab skills** | Generic skills: `/io-contract` locks a tool's inputs and outputs after grilling, `/quiz-me` quizzes you on code the agent wrote. A journal hook logs every tool call to `~/.claude/journal/YYYY-MM.jsonl` (no tool inputs) | `install.ps1` (plugin served from this repo) |
 | **CLAUDE.md** | Global rules (`claude/`) + per-stack blocks with test/lint commands and the Desloppify gate (`templates/`) | `install.ps1` + `init-repo.ps1` |
+| **Rust CI** | GitHub Actions for Rust repos: fmt, pedantic clippy, tests, cargo-deny and Miri on crates with `unsafe` | Copy `templates/github/rust-ci.yml` |
 | **Daily health PR** | GitHub Action for your project repos: every day, Claude runs a Desloppify pass and opens a PR (never pushes to main) | Copy `templates/github/daily-improve.yml`, see [workflow](docs/workflow.md#daily-health-pass-github-action-optional) |
 
 Third-party tools are never copied in, only referenced with their source: [third-party/](third-party/README.md).

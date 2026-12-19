@@ -1,0 +1,62 @@
+# Copy to <project>/.github/workflows/rust-ci.yml
+# fmt, pedantic clippy with warnings denied, tests, cargo-deny (RustSec advisories, licenses, bans, sources)
+# and Miri on crates that contain unsafe code. Run `cargo deny init` once and commit deny.toml.
+# Drop jobs that can't run on the host, e.g. Miri or tests for a no_std firmware crate.
+name: Rust CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo clippy --all-targets --all-features -- -D warnings -W clippy::pedantic -W clippy::undocumented_unsafe_blocks
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets --all-features
+
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  miri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for unsafe code
+        id: unsafe
+        run: |
+          if grep -rqE '\bunsafe\b' --include='*.rs' .; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: dtolnay/rust-toolchain@nightly
+        if: steps.unsafe.outputs.found == 'true'
+        with:
+          components: miri
+      - if: steps.unsafe.outputs.found == 'true'
+        run: cargo miri test

@@ -13,6 +13,8 @@ For each open ticket, in order, from where the repo's `Tickets:` line says (GitH
 3. Ledger runs the checks. Warden reviews the PR and Sentinel checks it for security risks. Probe confirms every planned case exists and passes. Blocking findings with a clear cause go back to Rivet.
 4. Ledger logs the ticket. Then hand off and start the next one with a clean context.
 
+Desloppify: Ledger scans, Rivet fixes. Do big structural refactors from a health pass yourself, on its `desloppify/*` branch, and send the subjective review to Warden on Full rigor or when the strict score is below the repo's target.
+
 Effort by rigor (pass it when you call the role):
 - Full rigor: Probe, Warden and Sentinel at high effort, and Atlas does the final review.
 - A ticket that failed once goes back to Rivet at high effort.
