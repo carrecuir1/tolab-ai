@@ -61,3 +61,5 @@ Ledger adds one row per finished ticket to `ROUTING_LOG.md`:
 After 10 tickets, Atlas reads the log and proposes changes to the roles or their effort levels.
 
 Before the user clears context, do a short retro and update PLAN.md so a fresh session can continue.
+
+Every summary that ends a run, Forge's or yours, closes with 2 to 4 skills to run next and one line each on why they help this project, such as `/retro`, `desloppify scan --path .`, `/improve-codebase-architecture`, `/quiz-me` or the `security-audit` skill's full audit.
