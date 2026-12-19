@@ -3,7 +3,7 @@
   One-time machine setup for tolab-ai. Safe to re-run.
 .DESCRIPTION
   Installs Claude Code (if missing), Desloppify, Ponytail, Skill Creator, Playwright MCP,
-  Archify, Cloudflare's security-audit skill, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
+  Archify, Cloudflare's security-audit skill, Trail of Bits' devcontainer-setup, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
   installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
   per-project Python libraries, installed by hand (see third-party\README.md).
 .PARAMETER Codex
@@ -72,6 +72,10 @@ claude plugin install playwright@claude-plugins-official
 
 Step 'Archify (diagrams skill, official source: tt-a1i/archify)'
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
+
+Step 'Devcontainer setup (official source: trailofbits/skills)'
+claude plugin marketplace add trailofbits/skills
+claude plugin install devcontainer-setup@trailofbits
 
 Step 'Security audit skill (official source: cloudflare/security-audit-skill)'
 $AuditRepo = Join-Path $HOME 'src\security-audit-skill'
