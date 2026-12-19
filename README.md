@@ -40,6 +40,18 @@ Third-party tools are never copied in, only referenced with their source: [third
 
 Details: [overview](docs/overview.md) · [workflow](docs/workflow.md) · [cheat sheet](docs/skills-cheat-sheet.md) · [install](docs/install.md) · [unhobbling](docs/unhobbling.md)
 
+## Diagrams
+
+The agent roles at a glance, left to right:
+
+![Tolab Industries roles, summary](docs/diagrams/tolab-industries-summary-preview.png)
+
+Every role with its model, effort and skill calls:
+
+![Tolab Industries roles, models and skill calls](docs/diagrams/tolab-industries-detailed-preview.png)
+
+Sources: [summary (Archify HTML)](docs/diagrams/tolab-industries-summary.html) · [summary (Excalidraw)](docs/diagrams/tolab-industries-summary.excalidraw) · [detailed (Excalidraw)](docs/diagrams/tolab-industries-detailed.excalidraw). Open `.excalidraw` files at excalidraw.com or in the VS Code Excalidraw extension.
+
 ## Setup
 
 Requirements: Windows + PowerShell, git, GitHub CLI (`gh`), Node.js LTS, Python 3.11+.
