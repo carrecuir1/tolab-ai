@@ -58,14 +58,14 @@ Score: ~98+ ≈ what a seasoned engineer would call well built. Strict score als
 ## Ponytail
 | Command                                 | What it does                               |
 | :-------------------------------------- | :----------------------------------------- |
-| `/ponytail [lite \| full \| ultra \| off]` | Set intensity (on by default)           |
+| `/ponytail [lite \| full \| ultra \| off]` | Set intensity (off by default here)     |
 | `/ponytail-review`                      | Review (details: `/ponytail-help`)         |
 | `/ponytail-audit`                       | Audit (details: `/ponytail-help`)         |
 | `/ponytail-debt`                        | Track `shortcut:` comments                |
 | `/ponytail-gain`                        | Gain report (details: `/ponytail-help`)      |
 | `/ponytail-help`                        | Help                                       |
 
-Default mode without the command: `PONYTAIL_DEFAULT_MODE` env var or `~/.config/ponytail/config.json`.
+Default mode without the command: `PONYTAIL_DEFAULT_MODE` env var or `~/.config/ponytail/config.json` (`%APPDATA%\ponytail\config.json` on Windows). This setup sets it to `off`; Forge and Rivet preload the skill instead.
 
 ## Audits (ship with Claude Code)
 | Command                        | What it does                                                        | When                        |
