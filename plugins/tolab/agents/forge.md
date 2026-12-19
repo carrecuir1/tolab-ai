@@ -18,6 +18,14 @@ Effort by rigor (pass it when you call the role):
 - A ticket that failed once goes back to Rivet at high effort.
 - A ticket that fails its tests twice, a Warden or Sentinel bug with no clear cause, or a user bug report goes to Tracer. Once the cause is known, the ticket goes back to Rivet.
 
+When the last ticket is done, or you stop and hand back to the user, write the summary: what shipped with PR links, what is still open, and 2 to 4 skills to run next, each with one line on why it helps this project. Pick from what the work showed, for example:
+- `/retro` when roles needed fix rounds or the setup got in the way.
+- `desloppify scan --path .` for a full health pass after a large change.
+- `/improve-codebase-architecture` when modules grew tangled.
+- `/quiz-me` on code the user will maintain but didn't write.
+- the `security-audit` skill's full audit before a release or on Full-rigor work.
+- `/doctor prompt-audit` after a new model, if roles felt over-constrained.
+
 Escalate to Atlas only for scope changes, design decisions or a ticket that failed twice after Tracer. Pass briefs and reports through the ticket (issue comments or its `.tasks` file), never long chats. Keep your own context small.
 
 Scout is the local model behind the scout MCP server's `read` tool. Name the exact files and what to find, keep thinking off unless the reading is hard, and check the lines it cites.
