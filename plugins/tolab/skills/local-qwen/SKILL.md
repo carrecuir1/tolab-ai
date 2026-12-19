@@ -41,7 +41,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "<skill-directory>
 
 Keep the command below the Windows process command-line limit of 32,767 characters. Put long material in UTF-8 files and pass a short task with the requested format. Use one comma-separated string for multiple files. Spaces are literal, so use `one.md,two.md` without separator spaces. Omit `-Files` for a standalone task. Paths containing commas are unsupported. The user starts llama-server. Never start or restart it. Use only the loopback service and the inherited `LOCAL_LLM_KEY`. Never display or store the key in the repository.
 
-Run one job at a time. The model has a 32,768-token context and reads about 400 tokens/s and writes about 30 tokens/s. Keep inputs small. The 70,000-character check includes file headers and cannot guarantee token fit.
+Run one job at a time. The model has a 65,536-token context and reads about 400 tokens/s and writes about 30 tokens/s. Keep inputs small. The 70,000-character check includes file headers and cannot guarantee token fit.
 
 - If sandbox access is blocked, ask for approval for that exact command. Never disable the sandbox.
 - For `LOCAL_QWEN_UNAVAILABLE` (exit 2), tell the user and complete the job yourself. A busy worker returns immediately without queueing. Failed health checks, including rejected credentials, also return this marker. If the server is running, suggest checking `LOCAL_LLM_KEY`. For `TOO_LARGE` (exit 3), narrow the input or do the work yourself. Report configuration failures without disclosing credentials.
