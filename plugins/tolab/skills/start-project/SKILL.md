@@ -26,7 +26,7 @@ For GitHub, check `gh auth status` and the `origin` remote. If there is no GitHu
 ## 3. Define the project
 
 1. Ask at most 5 questions: goal, what is out of scope, stack, constraints, how we know it works. Then ask the rigor level: Light, Standard or Full.
-2. If the user has a project board or a list of third-party tools, check it for an existing project or a useful tool.
+2. Run the `tool-scout` skill and show its suggestions. Anything the user wants that isn't installed goes through `skill-vetter` first.
 3. Grill until the plan is shared, then run `io-contract` for anything with inputs and outputs.
 4. Write these files. If one exists, add what is missing instead of overwriting it.
    - `AGENTS.md`: architecture, conventions, build and test commands, `Rigor: <level>` and `Tickets: github` or `Tickets: files`.
