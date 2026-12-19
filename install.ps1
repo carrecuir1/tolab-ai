@@ -3,7 +3,7 @@
   One-time machine setup for tolab-ai. Safe to re-run.
 .DESCRIPTION
   Installs Claude Code (if missing), Desloppify, Ponytail, Skill Creator, Playwright MCP,
-  Archify, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
+  Archify, Cloudflare's security-audit skill, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
   installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
   per-project Python libraries, installed by hand (see third-party\README.md).
 .PARAMETER Codex
@@ -72,6 +72,16 @@ claude plugin install playwright@claude-plugins-official
 
 Step 'Archify (diagrams skill, official source: tt-a1i/archify)'
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes
+
+Step 'Security audit skill (official source: cloudflare/security-audit-skill)'
+$AuditRepo = Join-Path $HOME 'src\security-audit-skill'
+if (Test-Path -LiteralPath (Join-Path $AuditRepo '.git')) { git -C $AuditRepo pull --ff-only }
+else { git clone https://github.com/cloudflare/security-audit-skill.git $AuditRepo }
+if ($LASTEXITCODE) { throw "Could not clone or update $AuditRepo." }
+$AuditSkill = Join-Path $HOME '.claude\skills\security-audit'
+New-Item -ItemType Directory -Force (Split-Path $AuditSkill) | Out-Null
+if (Test-Path -LiteralPath $AuditSkill) { Remove-Item -LiteralPath $AuditSkill -Recurse -Force }
+Copy-Item -LiteralPath (Join-Path $AuditRepo 'skills\security-audit') -Destination $AuditSkill -Recurse
 
 Step 'tolab skills (this repo as a local marketplace)'
 claude plugin marketplace add $Repo

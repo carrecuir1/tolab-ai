@@ -156,8 +156,8 @@
       "icon": "lock",
       "label": "Sentinel, security",
       "sublabel": "Opus 5.5, medium (Full: high)",
-      "tag": "/security-review",
-      "detail": "Runs Claude Code's built-in /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups."
+      "tag": "security scans",
+      "detail": "Runs Cloudflare's security-audit diff review and Claude Code's /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups."
     },
     {
       "id": "final",

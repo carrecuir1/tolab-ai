@@ -7570,7 +7570,7 @@ forge · Forge, staff engineer — Runs one ticket at a time, routes it, sets hi
 probe · Probe, test engineer — Writes the test plan from the io-contract, then checks every planned case exists and passes.
 rivet · Rivet, engineer — Implements one ticket until Mold&#39;s tests pass. Never edits or deletes those tests; reports doubts to Probe.
 ledger · Ledger, operations — Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in .tasks/ROUTING_LOG.md.
-sentinel · Sentinel, security — Runs Claude Code&#39;s built-in /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups.
+sentinel · Sentinel, security — Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups.
 scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and Atlas call the scout MCP server&#39;s read tool, which sends exact files and a precise question to the local model and returns cited lines.</desc>
         <!-- Definitions -->
         <defs>
@@ -7778,8 +7778,8 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           <text data-detail="fine" x="470" y="1226" class="t-backend" font-size="8" text-anchor="start" data-card-width="245">fresh context</text>
         </g>
 
-        <g id="node-sentinel" data-node-id="sentinel" data-node-detail="Runs Claude Code&#39;s built-in /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups." data-node-label="Sentinel, security" tabindex="0" role="button" aria-label="Focus Sentinel, security, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="security" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="/security-review" data-node-context="Check and ship" data-node-card="">
-          <title>Sentinel, security · Opus 5.5, medium (Full: high) · Check and ship · /security-review</title>
+        <g id="node-sentinel" data-node-id="sentinel" data-node-detail="Runs Cloudflare&#39;s security-audit diff review and Claude Code&#39;s /security-review on the branch. Blocks on real, exploitable vulnerabilities; low-confidence findings become follow-ups." data-node-label="Sentinel, security" tabindex="0" role="button" aria-label="Focus Sentinel, security, Opus 5.5, medium (Full: high), Check and ship" aria-pressed="false" data-node-kind="security" data-node-sublabel="Opus 5.5, medium (Full: high)" data-node-tag="security scans" data-node-context="Check and ship" data-node-card="">
+          <title>Sentinel, security · Opus 5.5, medium (Full: high) · Check and ship · security scans</title>
           <rect x="441" y="1282" width="280" height="106" rx="8" class="c-mask"/>
           <rect x="441" y="1282" width="280" height="106" rx="8" class="c-security" data-animate="node" style="--step:9" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="lock" class="semantic-sigil s-security" transform="translate(450 1329) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
@@ -7787,7 +7787,7 @@ scout · Scout, local reader — Not a Claude subagent. Forge, Mold, Tracer and 
           </g>
           <text data-node-label="" data-detail-anchor="stack" x="470" y="1328" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="245">Sentinel, security</text>
           <text data-detail="context" data-detail-anchor="stack" x="470" y="1343" class="t-muted" font-size="8" text-anchor="start" data-card-width="245">Opus 5.5, medium (Full: high)</text>
-          <text data-detail="fine" x="470" y="1358" class="t-security" font-size="8" text-anchor="start" data-card-width="245">/security-review</text>
+          <text data-detail="fine" x="470" y="1358" class="t-security" font-size="8" text-anchor="start" data-card-width="245">security scans</text>
         </g>
 
         <g id="node-pr" data-node-id="pr" data-node-label="PR for you" tabindex="0" role="button" aria-label="Focus PR for you, you merge, Check and ship" aria-pressed="false" data-node-kind="external" data-node-sublabel="you merge" data-node-context="Check and ship" data-node-card="">
