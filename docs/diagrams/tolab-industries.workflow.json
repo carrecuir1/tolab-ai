@@ -87,9 +87,9 @@
       "lane": "plan",
       "type": "database",
       "icon": "doc",
-      "label": ".tasks/NN.md",
-      "sublabel": "brief, io-contract, rigor",
-      "detail": "Every hand-off goes through files. Reports coming back are 150 words or less, Tracer's 200."
+      "label": "Tickets",
+      "sublabel": "GitHub issues or .tasks/NN.md",
+      "detail": "Asked at kickoff and recorded as the repo's Tickets: line. GitHub issues in the project's repo are the default. Reports coming back are 150 words or less, Tracer's 200."
     },
     {
       "id": "forge",
@@ -138,7 +138,7 @@
       "label": "Ledger, operations",
       "sublabel": "Haiku 5.5, effort low",
       "tag": "tests, CI, log",
-      "detail": "Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in .tasks/ROUTING_LOG.md."
+      "detail": "Runs tests, linters, Desloppify, git and CI. Logs each finished ticket in ROUTING_LOG.md."
     },
     {
       "id": "warden",
@@ -350,7 +350,7 @@
       "dot": "cyan",
       "title": "Hand-offs",
       "items": [
-        "Briefs go in as .tasks/NN.md files",
+        "Briefs go in as GitHub issues (default) or .tasks/NN.md",
         "Reports come back in 150 words or less (Tracer 200)",
         "Atlas reads reports, not code or logs"
       ]

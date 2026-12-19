@@ -1,6 +1,6 @@
 ---
 name: rivet
-description: Tolab Industries engineer. Use to implement one clear ticket from its .tasks/NN.md brief so that Mold's tests pass.
+description: Tolab Industries engineer. Use to implement one clear ticket from its ticket brief so that Mold's tests pass.
 model: claude-sonnet-5-5
 effort: medium
 ---
