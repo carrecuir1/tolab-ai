@@ -5,7 +5,7 @@
 .\install.ps1                                   # once per machine
 <path-to>\tolab-ai\scripts\init-repo.ps1 -Stack rust   # once per repo (rust | typescript | godot-gdext)
 ```
-`install.ps1` does the machine steps below (Claude Code, Desloppify, Ponytail, the tolab plugin, Skill Creator, Playwright MCP, Archify) and links the global `CLAUDE.md`.
+`install.ps1` does the machine steps below (Claude Code, Desloppify, Ponytail, the tolab plugin, Skill Creator, Playwright MCP, Archify, security audit) and links the global `CLAUDE.md`.
 `init-repo.ps1` does per-repo steps 2–4 and 6. You still run step 5 (setup skills) and step 7 (first scan) yourself.
 
 The manual steps stay here for reference.
@@ -44,7 +44,15 @@ npx -y skills@latest add https://archify.si --skill archify --skill archify-pr -
 ```
 `archify-pr` only offers a diagram for big diffs when you prepare a PR. To keep just `/archify`, see the [Archify README](https://github.com/tt-a1i/archify).
 
-7 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
+7 - Install Cloudflare's security audit skill, user-wide (upstream installs by copy, not by link)
+```powershell
+git clone https://github.com/cloudflare/security-audit-skill.git $HOME\src\security-audit-skill
+New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
+Copy-Item -Recurse $HOME\src\security-audit-skill\skills\security-audit $HOME\.claude\skills\security-audit
+```
+To update: `git -C $HOME\src\security-audit-skill pull`, delete `$HOME\.claude\skills\security-audit`, then copy again.
+
+8 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
 
 > [!NOTE]
 > **Copilot instead of Claude Code**

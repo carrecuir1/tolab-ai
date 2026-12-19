@@ -15,6 +15,7 @@ For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Cla
 | Harness and prompt audits | `/doctor prompt-audit` and `/claude-api prompt-audit \| harness-audit` find rules and harness code newer models no longer need. Checklist: [unhobbling](docs/unhobbling.md) | Ships with Claude Code (`claude update`) |
 | [Skill Creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Benchmark and improve skills with evals, then tune them | `install.ps1` (plugin) |
 | [Archify](https://github.com/tt-a1i/archify) | Architecture and flow diagrams from a codebase or plan, plus an architecture diagnosis | `install.ps1` (skill) |
+| [Security audit](https://github.com/cloudflare/security-audit-skill) | Cloudflare's security review of a change or a whole codebase; the Sentinel agent runs it on every PR | `install.ps1` (skill) |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Real-browser checks of review and approval flows, offline against a local build | `install.ps1` (plugin) |
 | [PyMuPDF](https://github.com/pymupdf/PyMuPDF) | Local PDF (schematic) rendering, inspection and evidence crops | Manual, per project (`pip`) |
 | [MarkItDown](https://github.com/microsoft/markitdown) | Optional: documents → Markdown for extraction and indexing | Manual, per project (`pip`) |
