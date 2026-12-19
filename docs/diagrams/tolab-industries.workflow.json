@@ -82,7 +82,7 @@
       "label": "Start-of-project skills",
       "sublabel": "setup-matt-pocock-skills, start-project",
       "tag": "run first",
-      "detail": "Once per repo: /setup-matt-pocock-skills and /git-guardrails-claude-code. Then /tolab:start-project as Atlas, which grills you (/grill-me) and runs /io-contract before any ticket."
+      "detail": "Once per repo: /setup-matt-pocock-skills and /git-guardrails-claude-code. Then /tolab:start-project as Atlas: kickoff questions, tool-scout suggestions (skill-vetter before any new install), /grill-me and /io-contract before any ticket."
     },
     {
       "id": "atlas",
@@ -388,7 +388,8 @@
       "items": [
         "Once per repo: /setup-matt-pocock-skills, /git-guardrails-claude-code",
         "claude --agent tolab:atlas, then /tolab:start-project",
-        "It grills you (/grill-me) and locks /io-contract before tickets"
+        "It runs tool-scout, grills you (/grill-me) and locks /io-contract",
+        "New tool? skill-vetter before you install it"
       ]
     },
     {

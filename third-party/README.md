@@ -22,4 +22,4 @@ Original skills are in [`plugins/tolab/skills/`](../plugins/tolab/skills/).
 - **Never copy a third-party skill into `plugins/tolab/`.** To change one, write a new skill under a new name and note here which one it replaces.
 - Install each one **once**, by one method. Two methods means duplicate skills.
 - Only install from the official sources listed above.
-- Adding one: add a row here, add the install step to `install.ps1` or `init-repo.ps1` (or mark it manual), and add it to the README table.
+- Adding one: run the tolab `skill-vetter` skill on its official source first and record its verdict in the PR, then add a row here, add the install step to `install.ps1` or `init-repo.ps1` (or mark it manual), and add it to the README table.
