@@ -6,7 +6,7 @@ An AI coding setup: **Matt Pocock's skills** for the process, **Desloppify** for
 - Pocock = per change. The agent grills you first, then spec → tickets → TDD → review → PR.
 - Desloppify = two levels. A fast gate on every ticket (the score must not drop before a commit) and a full health pass on the whole codebase. Scores health 0–100 and loops fixing until it hits a target.
 - Bad codebase = bad agent. Desloppify keeps the codebase clean so the Pocock loop works.
-- Ponytail = always on. Pushes the agent toward the smallest change that works. Start at `lite`; if it fights Desloppify or `/tdd`, dial it down.
+- Ponytail = builders only. Forge and Rivet preload it to push toward the smallest change that works; its session-wide mode is off for everyone else.
 
 ## The loop
 ```

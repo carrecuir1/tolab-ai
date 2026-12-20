@@ -1,0 +1,246 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Tolab Industries: who hands work to whom",
+    "locale": "en",
+    "output": "tolab-industries-summary.html",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Claude role"
+        },
+        "external": {
+          "label": "You or local model"
+        },
+        "security": {
+          "label": "Review gate"
+        }
+      }
+    },
+    "visual_preset": "sketch"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "lanes": [
+    {
+      "id": "plan",
+      "label": "Plan"
+    },
+    {
+      "id": "build",
+      "label": "Build"
+    },
+    {
+      "id": "check",
+      "label": "Check"
+    },
+    {
+      "id": "help",
+      "label": "On call",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "you",
+    "atlas",
+    "forge",
+    "probe",
+    "mold",
+    "rivet",
+    "ledger",
+    "warden",
+    "sentinel",
+    "merge"
+  ],
+  "nodes": [
+    {
+      "id": "you",
+      "lane": "plan",
+      "type": "external",
+      "icon": "person",
+      "label": "You",
+      "sublabel": "the idea"
+    },
+    {
+      "id": "atlas",
+      "lane": "plan",
+      "type": "backend",
+      "icon": "brain",
+      "label": "Atlas",
+      "sublabel": "Fable, high"
+    },
+    {
+      "id": "forge",
+      "lane": "build",
+      "type": "backend",
+      "icon": "gateway",
+      "label": "Forge",
+      "sublabel": "Opus, medium"
+    },
+    {
+      "id": "probe",
+      "lane": "build",
+      "type": "backend",
+      "icon": "search",
+      "label": "Probe",
+      "sublabel": "Sonnet, medium"
+    },
+    {
+      "id": "mold",
+      "lane": "build",
+      "type": "backend",
+      "icon": "edit",
+      "label": "Mold",
+      "sublabel": "Haiku, low"
+    },
+    {
+      "id": "rivet",
+      "lane": "build",
+      "type": "backend",
+      "icon": "terminal",
+      "label": "Rivet",
+      "sublabel": "Sonnet, medium"
+    },
+    {
+      "id": "ledger",
+      "lane": "check",
+      "type": "backend",
+      "icon": "chart",
+      "label": "Ledger",
+      "sublabel": "Haiku, low"
+    },
+    {
+      "id": "warden",
+      "lane": "check",
+      "type": "security",
+      "icon": "eye",
+      "label": "Warden",
+      "sublabel": "Opus, medium"
+    },
+    {
+      "id": "sentinel",
+      "lane": "check",
+      "type": "security",
+      "icon": "lock",
+      "label": "Sentinel",
+      "sublabel": "Opus, medium"
+    },
+    {
+      "id": "merge",
+      "lane": "check",
+      "type": "external",
+      "icon": "success",
+      "label": "You merge",
+      "sublabel": "the PR"
+    },
+    {
+      "id": "scout",
+      "lane": "help",
+      "type": "external",
+      "icon": "ai",
+      "label": "Scout",
+      "sublabel": "local Qwen"
+    },
+    {
+      "id": "tracer",
+      "lane": "help",
+      "type": "backend",
+      "icon": "search",
+      "label": "Tracer",
+      "sublabel": "Opus, high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "you",
+      "to": "atlas",
+      "label": "grilling",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "atlas",
+      "to": "forge",
+      "label": "tickets",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "forge",
+      "to": "probe",
+      "label": "plan tests",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "probe",
+      "to": "mold",
+      "label": "test plan",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "mold",
+      "to": "rivet",
+      "label": "failing tests",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "rivet",
+      "to": "ledger",
+      "label": "code",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "ledger",
+      "to": "warden",
+      "label": "checks pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "warden",
+      "to": "sentinel",
+      "label": "no bugs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "sentinel",
+      "to": "merge",
+      "label": "no vulns",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e10",
+      "from": "forge",
+      "to": "scout",
+      "label": "reading",
+      "variant": "dashed",
+      "role": "async"
+    },
+    {
+      "id": "e11",
+      "from": "ledger",
+      "to": "tracer",
+      "label": "fails twice",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e12",
+      "from": "tracer",
+      "to": "rivet",
+      "label": "root cause",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ]
+}

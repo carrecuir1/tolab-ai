@@ -11,7 +11,7 @@ For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Cla
 | [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) | The coding agent | `install.ps1` (if missing) |
 | [Matt Pocock's skills](https://github.com/mattpocock/skills) | The process for each change: grill → spec → tickets → TDD → review → PR | Per repo, `scripts/init-repo.ps1` (`npx skills`) |
 | [Desloppify](https://github.com/peteromallet/desloppify) | Code health at two levels: a gate on every ticket (the score must not drop before a commit) and a full health pass between features | `install.ps1` (CLI) + `init-repo.ps1` (agent skill) |
-| [Ponytail](https://github.com/DietrichGebert/ponytail) | Always-on "laziest senior dev" mindset that keeps the agent from over-building | `install.ps1` (plugin) |
+| [Ponytail](https://github.com/DietrichGebert/ponytail) | "Laziest senior dev" mindset that keeps the builders (Forge, Rivet) from over-building | `install.ps1` (plugin) |
 | Harness and prompt audits | `/doctor prompt-audit` and `/claude-api prompt-audit \| harness-audit` find rules and harness code newer models no longer need. Checklist: [unhobbling](docs/unhobbling.md) | Ships with Claude Code (`claude update`) |
 | [Skill Creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Benchmark and improve skills with evals, then tune them | `install.ps1` (plugin) |
 | [Archify](https://github.com/tt-a1i/archify) | Architecture and flow diagrams from a codebase or plan, plus an architecture diagnosis | `install.ps1` (skill) |
@@ -34,11 +34,23 @@ Third-party tools are never copied in, only referenced with their source: [third
 
 - **Pocock's skills** decide *how* each change is written: you get grilled first, then spec, tickets, TDD, review.
 - **Desloppify** checks *what* came out: a fast scan before every commit, plus a full pass now and then, because a messy codebase makes the agent worse.
-- **Ponytail** stays on in the background. Drop it to `lite` if it pulls against Desloppify or `/tdd`.
+- **Ponytail** runs only in the builder roles, Forge and Rivet, which preload its skill. Its session-wide mode is off, so Atlas, the testers and the reviewers don't get it. `/ponytail full` turns it on for a whole session again.
 - **CLAUDE.md** holds the rules every agent session follows.
 - **The audits** keep all of the above lean: after each new model, run them and drop the rules it no longer needs ([unhobbling](docs/unhobbling.md)).
 
 Details: [overview](docs/overview.md) · [workflow](docs/workflow.md) · [cheat sheet](docs/skills-cheat-sheet.md) · [install](docs/install.md) · [unhobbling](docs/unhobbling.md)
+
+## Diagrams
+
+The agent roles at a glance, left to right:
+
+![Tolab Industries roles, summary](docs/diagrams/tolab-industries-summary-preview.png)
+
+Every role with its model, effort and skill calls:
+
+![Tolab Industries roles, models and skill calls](docs/diagrams/tolab-industries-detailed-preview.png)
+
+Sources: [summary (Archify HTML)](docs/diagrams/tolab-industries-summary.html) · [summary (Excalidraw)](docs/diagrams/tolab-industries-summary.excalidraw) · [detailed (Excalidraw)](docs/diagrams/tolab-industries-detailed.excalidraw). Open `.excalidraw` files at excalidraw.com or in the VS Code Excalidraw extension.
 
 ## Setup
 

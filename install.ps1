@@ -64,6 +64,11 @@ Step 'Desloppify'
 Step 'Ponytail (official source only: DietrichGebert/ponytail)'
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
+$PtCfg = Join-Path $env:APPDATA 'ponytail\config.json'
+$Pt = if (Test-Path $PtCfg) { Get-Content $PtCfg -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
+$Pt | Add-Member -NotePropertyName defaultMode -NotePropertyValue 'off' -Force
+New-Item -ItemType Directory -Force (Split-Path $PtCfg) | Out-Null
+[IO.File]::WriteAllText($PtCfg, ($Pt | ConvertTo-Json -Depth 10))
 
 Step 'Anthropic official plugins: Skill Creator, Playwright MCP'
 claude plugin marketplace add anthropics/claude-plugins-official

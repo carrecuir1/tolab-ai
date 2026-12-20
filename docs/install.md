@@ -27,6 +27,11 @@ desloppify --help
 claude plugin marketplace add DietrichGebert/ponytail
 claude plugin install ponytail@ponytail
 ```
+Then turn its session-wide mode off, so only the builder roles (Forge and Rivet, which preload the `ponytail` skill) run it. `install.ps1` writes this for you:
+```powershell
+# %APPDATA%\ponytail\config.json
+{ "defaultMode": "off" }
+```
 4 - Install the tolab plugin from this repo
 ```powershell
 claude plugin marketplace add <path-to>\tolab-ai
