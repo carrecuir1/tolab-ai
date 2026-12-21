@@ -3,7 +3,7 @@
   One-time machine setup for tolab-ai. Safe to re-run.
 .DESCRIPTION
   Installs Claude Code (if missing), Desloppify, Ponytail, Skill Creator, Playwright MCP,
-  Archify, Cloudflare's security-audit skill, Trail of Bits' devcontainer-setup, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
+  Archify, Cloudflare's security-audit skill, the be-delusional skill, Trail of Bits' devcontainer-setup, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
   installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
   per-project Python libraries, installed by hand (see third-party\README.md).
 .PARAMETER Codex
@@ -91,6 +91,19 @@ $AuditSkill = Join-Path $HOME '.claude\skills\security-audit'
 New-Item -ItemType Directory -Force (Split-Path $AuditSkill) | Out-Null
 if (Test-Path -LiteralPath $AuditSkill) { Remove-Item -LiteralPath $AuditSkill -Recurse -Force }
 Copy-Item -LiteralPath (Join-Path $AuditRepo 'skills\security-audit') -Destination $AuditSkill -Recurse
+
+Step 'Be delusional skill (official source: DannyMac180/skills, pinned to the vetted commit)'
+$DelusionalCommit = 'a2d3ed4bec23a5ca2fb32507a192416cb799d20d'
+$DelusionalRepo = Join-Path $HOME 'src\dannymac180-skills'
+if (Test-Path -LiteralPath (Join-Path $DelusionalRepo '.git')) { git -C $DelusionalRepo fetch origin }
+else { git clone https://github.com/DannyMac180/skills.git $DelusionalRepo }
+if ($LASTEXITCODE) { throw "Could not clone or update $DelusionalRepo." }
+git -C $DelusionalRepo checkout -q --detach $DelusionalCommit
+if ($LASTEXITCODE) { throw "Could not check out $DelusionalCommit in $DelusionalRepo." }
+$DelusionalSkill = Join-Path $HOME '.claude\skills\be-delusional'
+New-Item -ItemType Directory -Force (Split-Path $DelusionalSkill) | Out-Null
+if (Test-Path -LiteralPath $DelusionalSkill) { Remove-Item -LiteralPath $DelusionalSkill -Recurse -Force }
+Copy-Item -LiteralPath (Join-Path $DelusionalRepo 'be-delusional') -Destination $DelusionalSkill -Recurse
 
 Step 'tolab skills (this repo as a local marketplace)'
 claude plugin marketplace add $Repo

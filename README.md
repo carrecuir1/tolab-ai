@@ -16,6 +16,7 @@ For Codex, start with [Astra setup and iteration checks](docs/astra.md). The Cla
 | [Skill Creator](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator) | Benchmark and improve skills with evals, then tune them | `install.ps1` (plugin) |
 | [Archify](https://github.com/tt-a1i/archify) | Architecture and flow diagrams from a codebase or plan, plus an architecture diagnosis | `install.ps1` (skill) |
 | [Security audit](https://github.com/cloudflare/security-audit-skill) | Cloudflare's security review of a change or a whole codebase; the Sentinel agent runs it on every PR | `install.ps1` (skill) |
+| [Be delusional](https://github.com/DannyMac180/skills/tree/main/be-delusional) | Turns a modest speed, cleanup or test ask into a 10x target with a hard invariant and a proof bar; Atlas uses it in ticket briefs | `install.ps1` (skill, pinned to the vetted commit) |
 | [Devcontainer setup](https://github.com/trailofbits/skills/tree/main/plugins/devcontainer-setup) | Trail of Bits skill that sets up a sandboxed devcontainer for agents | `install.ps1` (plugin) |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanning, used by the tolab `secret-scan` skill and Ledger before each commit | Manual (binary on `PATH`) |
 | [cargo-mutants](https://github.com/sourcefrog/cargo-mutants) | Mutation testing, used by the tolab `mutation-test` skill on Full-rigor Rust work | Manual (`cargo install --locked cargo-mutants`) |
