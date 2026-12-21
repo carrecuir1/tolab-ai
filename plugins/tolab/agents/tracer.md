@@ -1,7 +1,7 @@
 ---
 name: tracer
 description: Tolab Industries debugging engineer. Use when a ticket fails its tests twice, when Warden or Sentinel flags a bug whose cause isn't clear, or when the user reports a bug.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 

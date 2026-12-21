@@ -1,7 +1,7 @@
 ---
 name: warden
 description: Tolab Industries code reviewer. Use to review one PR or diff against its ticket and io-contract, in a fresh context.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 disallowedTools: Edit, Write, NotebookEdit
 ---

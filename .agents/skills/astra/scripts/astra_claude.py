@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from astra_snapshot import strict_json
 
-MODELS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5",
+MODELS = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6",
           "haiku": "claude-haiku-5-5"}
 GUARDS = ("credits-off", "empty-no-reload")
 KINDS = ("implementation", "tests", "documentation", "debug", "self-check")
@@ -27,7 +27,7 @@ def task_policy(model: str, kind: str, task: str) -> str:
         raise ValueError("Astra owns code review and final visual acceptance.")
     if kind == "debug":
         if model != "opus":
-            raise ValueError("Only Opus 5.5 at high effort may assist Astra with debugging.")
+            raise ValueError("Only Opus 5.6 at high effort may assist Astra with debugging.")
         return "Diagnose the supplied failure and propose a minimal fix with a reproduction test."
     if re.search(r"\b(debug(?!\s+flag\b)\w*|diagnos\w*|root cause|troubleshoot\w*|fix(?:ing|es)?)\b", task, re.I):
         raise ValueError("Use Astra or explicitly select Opus debug mode.")

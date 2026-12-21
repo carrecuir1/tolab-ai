@@ -9,7 +9,7 @@ Use only for the tasks above. Never delegate firmware, edits across several file
 
 ## Supporting Astra
 
-Astra owns code review, final visual inspection and acceptance. Astra or Opus 5.5 at high effort may debug. Qwen never does either. The worker that made a draft checks its own non-code output before returning it. If Astra finds a problem, give the same worker a specific correction and recheck the result. Escalate a repeated failure to Astra.
+Astra owns code review, final visual inspection and acceptance. Astra or Opus 5.6 at high effort may debug. Qwen never does either. The worker that made a draft checks its own non-code output before returning it. If Astra finds a problem, give the same worker a specific correction and recheck the result. Escalate a repeated failure to Astra.
 
 ## Compact outputs
 
