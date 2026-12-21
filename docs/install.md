@@ -57,16 +57,25 @@ Copy-Item -Recurse $HOME\src\security-audit-skill\skills\security-audit $HOME\.c
 ```
 To update: `git -C $HOME\src\security-audit-skill pull`, delete `$HOME\.claude\skills\security-audit`, then copy again.
 
-8 - Install Trail of Bits' devcontainer setup skill, user-wide
+8 - Install the be-delusional skill, user-wide, at the commit skill-vetter checked (copy only its folder: the rest of that repo runs an install script and adds git hooks)
+```powershell
+git clone https://github.com/DannyMac180/skills.git $HOME\src\dannymac180-skills
+git -C $HOME\src\dannymac180-skills checkout --detach a2d3ed4bec23a5ca2fb32507a192416cb799d20d
+New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
+Copy-Item -Recurse $HOME\src\dannymac180-skills\be-delusional $HOME\.claude\skills\be-delusional
+```
+To move to a newer commit: run `skill-vetter` on it first, then update the commit in `install.ps1` and here.
+
+9 - Install Trail of Bits' devcontainer setup skill, user-wide
 ```powershell
 claude plugin marketplace add trailofbits/skills
 claude plugin install devcontainer-setup@trailofbits
 ```
 Its containers need Docker (Docker Desktop with WSL2 on Windows).
 
-9 - Optional CLIs for the tolab skills: [Gitleaks](https://github.com/gitleaks/gitleaks/releases) on `PATH` for `secret-scan`, and `cargo install --locked cargo-mutants` for `mutation-test`.
+10 - Optional CLIs for the tolab skills: [Gitleaks](https://github.com/gitleaks/gitleaks/releases) on `PATH` for `secret-scan`, and `cargo install --locked cargo-mutants` for `mutation-test`.
 
-10 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
+11 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
 
 > [!NOTE]
 > **Copilot instead of Claude Code**

@@ -29,6 +29,7 @@ When the last ticket is done, or you stop and hand back to the user, write the s
 - `/quiz-me` on code the user will maintain but didn't write.
 - the `security-audit` skill's full audit before a release or on Full-rigor work.
 - `/doctor prompt-audit` after a new model, if roles felt over-constrained.
+- `/be-delusional` on the next speed, cleanup or test-coverage ask, when a benchmark or test suite can prove the result.
 
 Escalate to Atlas only for scope changes, design decisions or a ticket that failed twice after Tracer. Pass briefs and reports through the ticket (issue comments or its `.tasks` file), never long chats. Keep your own context small.
 

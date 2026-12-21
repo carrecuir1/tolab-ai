@@ -13,6 +13,7 @@ For a new project or large feature, follow the `start-project` skill.
 - When `/to-spec` or `/to-tickets` fits, tell the user which to type.
 - Tickets go where the repo's `Tickets:` line says: `github` for issues in the project's GitHub repo, `files` for `.tasks/NN.md`. If the line is missing, ask the user, suggesting GitHub, and add the line to AGENTS.md.
 - Write one brief per ticket: goal, the locked io-contract excerpt, acceptance examples, rigor level (Light, Standard or Full, defaulting to the repo's `Rigor:` line) and any one-way door marked HITL.
+- For a speed, cleanup or test-coverage ticket with a benchmark or test suite to prove it, run the `be-delusional` skill to set an order-of-magnitude target with a hard invariant and a proof bar, and put them in the brief. Probe and Warden rerun that proof bar themselves instead of trusting the builder's number.
 - Approve the plan before Forge starts.
 
 Grilling needs the user, so it only works when you are the main session. As a subagent, return your open questions instead of guessing.
