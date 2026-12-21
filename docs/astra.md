@@ -2,7 +2,7 @@
 
 Use one Codex session per project. Codex handles the ticket and a fresh read-only GPT-6.3-Astra session reviews it. Claude Code can supply optional text drafts. The optional local provider is llama.cpp. Doctor queries the llama-server model catalog at http://127.0.0.1:8080/v1/models. Set `$env:ASTRA_LLAMA_PORT = '8081'` in PowerShell for a different port. This only checks for a compatible catalog. It does not verify the server identity or model readiness, start inference or send project content.
 
-Astra performs code review and final visual acceptance. Debug with Astra or use Opus 5.5 at high effort. The original worker checks other deliverables and revises them against Astra feedback until accepted. Astra inspects rendered visual evidence itself. When the optional `local-qwen` skill is installed, Astra can delegate bounded text extraction from sanitized logs or draft test data. Astra checks the original evidence and makes every technical decision. The independent reviewer receives the full patch.
+Astra performs code review and final visual acceptance. Debug with Astra or use Opus 5.6 at high effort. The original worker checks other deliverables and revises them against Astra feedback until accepted. Astra inspects rendered visual evidence itself. When the optional `local-qwen` skill is installed, Astra can delegate bounded text extraction from sanitized logs or draft test data. Astra checks the original evidence and makes every technical decision. The independent reviewer receives the full patch.
 
 ## Setup on Windows
 
@@ -27,7 +27,7 @@ $runner = '.agents/skills/astra/scripts/astra.py'
     python $runner delegate --model opus --kind implementation --billing-guard credits-off
 ```
 
-Choose opus, sonnet or haiku (all 5.5) and implementation, tests, documentation, debug or self-check. Use --model opus --kind debug for high-effort debugging. Use self-check with the original model for non-code work. Use UTF-8 input. Astra retains code review, final visual inspection, architecture and acceptance decisions. Astra enforces task boundaries when routing. The worker checks allowed task types and screens common debugging and review phrases, but cannot infer intent reliably. Stop and ask the user on limits or failure. There is no API-key retry. Fable is outside this command. A paid Fable task requires a separate proposal and explicit approval for its scope and budget.
+Choose opus (5.6), sonnet (5.6) or haiku (5.5) and implementation, tests, documentation, debug or self-check. Use --model opus --kind debug for high-effort debugging. Use self-check with the original model for non-code work. Use UTF-8 input. Astra retains code review, final visual inspection, architecture and acceptance decisions. Astra enforces task boundaries when routing. The worker checks allowed task types and screens common debugging and review phrases, but cannot infer intent reliably. Stop and ask the user on limits or failure. There is no API-key retry. Fable is outside this command. A paid Fable task requires a separate proposal and explicit approval for its scope and budget.
 
 Existing project copies need the updated Astra skill directory including `scripts/astra_claude.py`. Setup preserves existing skills.
 

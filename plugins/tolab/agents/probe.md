@@ -1,7 +1,7 @@
 ---
 name: probe
 description: Tolab Industries test engineer. Use before implementation to write a ticket's test plan from its io-contract, and after Rivet finishes to check that every planned case exists and passes.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 effort: medium
 ---
 

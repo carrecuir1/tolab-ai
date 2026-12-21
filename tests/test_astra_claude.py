@@ -59,7 +59,7 @@ class DelegationTests(unittest.TestCase):
         self.assertEqual(self.draft(kind="documentation", task="Write documentation for the debug flag"), "draft")
 
     def test_opus_debug_uses_high_effort(self):
-        usage = {"claude-opus-5-5": {"provider": "firstParty", "canonicalModel": "claude-opus-5-5"}}
+        usage = {"claude-opus-5-6": {"provider": "firstParty", "canonicalModel": "claude-opus-5-6"}}
         self.cli.side_effect = [self.response(self.auth), self.response(dict(type="result", subtype="success", is_error=False, result="draft", modelUsage=usage))]
         self.draft(kind="debug", task="Diagnose a failing test")
         args = self.cli.call_args.args[0]

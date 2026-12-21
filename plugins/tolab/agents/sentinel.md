@@ -1,7 +1,7 @@
 ---
 name: sentinel
 description: Tolab Industries security reviewer. Use on every PR or diff before merge, beside Warden, to find security vulnerabilities with the security-audit skill's diff review and Claude Code's /security-review.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 disallowedTools: Edit, NotebookEdit
 ---

@@ -1,7 +1,7 @@
 ---
 name: forge
 description: Tolab Industries staff engineer. Use to run the build loop over Atlas's tickets, routing each ticket to the right role and merging results. Tickets are GitHub issues or .tasks files, as the repo's Tickets: line says.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: medium
 skills:
   - ponytail:ponytail
