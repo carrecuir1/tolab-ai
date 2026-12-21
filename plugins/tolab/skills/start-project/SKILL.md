@@ -42,10 +42,10 @@ Every ticket needs a command that proves it is done. In the Ticket column, link 
 
 ## 4. File the tickets
 
-One brief per ticket: goal, files allowed, the locked io-contract excerpt, acceptance examples, done-when command, rigor level, and HITL for any one-way door. A fresh session builds from the brief alone.
+One brief per ticket: goal, files allowed, the locked io-contract excerpt, acceptance examples, done-when command, rigor level, and HITL for any one-way door. A fresh session builds from the brief alone. Run Atlas's ready check on each brief and close its gaps before filing.
 
-- GitHub: `gh issue create --title "NN: <ticket>" --body-file <brief>`, with a `ready-for-human` label on HITL tickets.
-- Files: write `.tasks/NN.md`.
+- GitHub: `gh issue create --title "NN: <ticket>" --body-file <brief>`, labelled `ready-for-agent`, or `ready-for-human` on HITL tickets.
+- Files: write `.tasks/NN.md` with a `Ready: yes` line.
 
 ## 5. Hand off
 
