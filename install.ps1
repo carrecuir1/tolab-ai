@@ -113,13 +113,14 @@ else { git clone https://github.com/Panniantong/Agent-Reach.git $ReachRepo }
 if ($LASTEXITCODE) { throw "Could not clone or update $ReachRepo." }
 git -C $ReachRepo checkout -q --detach $ReachCommit
 if ($LASTEXITCODE) { throw "Could not check out $ReachCommit in $ReachRepo." }
+$Uv = 'uv'
 if (-not (Test-Cmd uv)) {
     & $Py -m pip install --upgrade uv
-    function uv { & $Py -m uv @args }
+    $Uv = & $Py -c 'import uv; print(uv.find_uv_bin())'
 }
-uv tool install --force --reinstall --constraints (Join-Path $ReachRepo 'constraints.txt') $ReachRepo
+& $Uv tool install --force --reinstall --constraints (Join-Path $ReachRepo 'constraints.txt') $ReachRepo
 if ($LASTEXITCODE) { throw 'Could not install the agent-reach command.' }
-uv tool update-shell
+& $Uv tool update-shell
 # Not `agent-reach setup`: it adds the skill to every AI on the machine, including ones without the tolab hook.
 $ReachSource = Join-Path $ReachRepo 'agent_reach\skill'
 $ReachSkill = Join-Path $HOME '.claude\skills\agent-reach'
