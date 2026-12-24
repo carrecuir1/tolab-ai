@@ -5,7 +5,7 @@
 .\install.ps1                                   # once per machine
 <path-to>\tolab-ai\scripts\init-repo.ps1 -Stack rust   # once per repo (rust | typescript | godot-gdext)
 ```
-`install.ps1` does the machine steps below (Claude Code, Desloppify, Ponytail, the tolab plugin, Skill Creator, Playwright MCP, Archify, security audit, devcontainer setup) and links the global `CLAUDE.md`.
+`install.ps1` does the machine steps below (Claude Code, Desloppify, Ponytail, the tolab plugin, Skill Creator, Playwright MCP, Archify, security audit, be-delusional, Agent-Reach, devcontainer setup) and links the global `CLAUDE.md`.
 `init-repo.ps1` does per-repo steps 2–4 and 6. You still run step 5 (setup skills) and step 7 (first scan) yourself.
 
 The manual steps stay here for reference.
@@ -66,16 +66,22 @@ Copy-Item -Recurse $HOME\src\dannymac180-skills\be-delusional $HOME\.claude\skil
 ```
 To move to a newer commit: run `skill-vetter` on it first, then update the commit in `install.ps1` and here.
 
-9 - Install Trail of Bits' devcontainer setup skill, user-wide
+9 - Install Agent-Reach, user-wide, at the commit skill-vetter checked. `install.ps1` does it: the skill file is a template it fills in, so there is no plain copy step. It installs `uv` if it's missing and puts uv's tool folder on `PATH`.
+
+Don't run `agent-reach setup` or `agent-reach update`: they add the skill to every AI on the machine, or replace the vetted version. YouTube, web, GitHub and V2EX work right away. To turn on a login site, ask Claude for it ("add Reddit to Agent-Reach") and approve the prompt. To remove it all: `agent-reach uninstall`, `uv tool uninstall agent-reach`, then delete `$HOME\.claude\skills\agent-reach`.
+
+To move to a newer commit: run `skill-vetter` on it first, then update the commit in `install.ps1`.
+
+10 - Install Trail of Bits' devcontainer setup skill, user-wide
 ```powershell
 claude plugin marketplace add trailofbits/skills
 claude plugin install devcontainer-setup@trailofbits
 ```
 Its containers need Docker (Docker Desktop with WSL2 on Windows).
 
-10 - Optional CLIs for the tolab skills: [Gitleaks](https://github.com/gitleaks/gitleaks/releases) on `PATH` for `secret-scan`, and `cargo install --locked cargo-mutants` for `mutation-test`.
+11 - Optional CLIs for the tolab skills: [Gitleaks](https://github.com/gitleaks/gitleaks/releases) on `PATH` for `secret-scan`, and `cargo install --locked cargo-mutants` for `mutation-test`.
 
-11 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
+12 - Nothing to install for the harness and prompt audits: they ship with Claude Code. See [unhobbling](unhobbling.md).
 
 > [!NOTE]
 > **Copilot instead of Claude Code**

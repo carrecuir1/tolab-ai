@@ -1,5 +1,11 @@
 {
   "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash|PowerShell", "hooks": [
+        { "type": "command", "if": "Bash(*agent-reach*)", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/reach_gate.py\"" },
+        { "type": "command", "if": "PowerShell(*agent-reach*)", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/reach_gate.py\"" }
+      ] }
+    ],
     "PostToolUse": [
       { "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/journal.py\"" }] },
       { "matcher": "Edit|MultiEdit|Write", "hooks": [{ "type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/safety_guard.py\"" }] }

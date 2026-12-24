@@ -3,7 +3,7 @@
   One-time machine setup for tolab-ai. Safe to re-run.
 .DESCRIPTION
   Installs Claude Code (if missing), Desloppify, Ponytail, Skill Creator, Playwright MCP,
-  Archify, Cloudflare's security-audit skill, the be-delusional skill, Trail of Bits' devcontainer-setup, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
+  Archify, Cloudflare's security-audit skill, the be-delusional skill, Agent-Reach, Trail of Bits' devcontainer-setup, this repo's tolab plugin, and links the global CLAUDE.md. Pocock's skills are
   installed per repo by scripts\init-repo.ps1, not here. PyMuPDF and MarkItDown are
   per-project Python libraries, installed by hand (see third-party\README.md).
 .PARAMETER Codex
@@ -105,9 +105,35 @@ New-Item -ItemType Directory -Force (Split-Path $DelusionalSkill) | Out-Null
 if (Test-Path -LiteralPath $DelusionalSkill) { Remove-Item -LiteralPath $DelusionalSkill -Recurse -Force }
 Copy-Item -LiteralPath (Join-Path $DelusionalRepo 'be-delusional') -Destination $DelusionalSkill -Recurse
 
+Step 'Agent-Reach (official source: Panniantong/Agent-Reach, pinned to the vetted commit)'
+$ReachCommit = 'aa2aaa64a20200087d14527c0c9c08c230847227'
+$ReachRepo = Join-Path $HOME 'src\agent-reach'
+if (Test-Path -LiteralPath (Join-Path $ReachRepo '.git')) { git -C $ReachRepo fetch origin }
+else { git clone https://github.com/Panniantong/Agent-Reach.git $ReachRepo }
+if ($LASTEXITCODE) { throw "Could not clone or update $ReachRepo." }
+git -C $ReachRepo checkout -q --detach $ReachCommit
+if ($LASTEXITCODE) { throw "Could not check out $ReachCommit in $ReachRepo." }
+if (-not (Test-Cmd uv)) {
+    & $Py -m pip install --upgrade uv
+    function uv { & $Py -m uv @args }
+}
+uv tool install --force --reinstall --constraints (Join-Path $ReachRepo 'constraints.txt') $ReachRepo
+if ($LASTEXITCODE) { throw 'Could not install the agent-reach command.' }
+uv tool update-shell
+# Not `agent-reach setup`: it adds the skill to every AI on the machine, including ones without the tolab hook.
+$ReachSource = Join-Path $ReachRepo 'agent_reach\skill'
+$ReachSkill = Join-Path $HOME '.claude\skills\agent-reach'
+if (Test-Path -LiteralPath $ReachSkill) { Remove-Item -LiteralPath $ReachSkill -Recurse -Force }
+New-Item -ItemType Directory -Force $ReachSkill | Out-Null
+Copy-Item -LiteralPath (Join-Path $ReachSource 'references') -Destination $ReachSkill -Recurse
+$ReachText = [IO.File]::ReadAllText((Join-Path $ReachSource 'SKILL_en.md'))
+$ReachText = $ReachText.Replace('{{VERSION}}', $ReachCommit).Replace('{{CHANNEL_TABLE}}', 'Run `agent-reach channels` for the list.')
+[IO.File]::WriteAllText((Join-Path $ReachSkill 'SKILL.md'), $ReachText)
+
 Step 'tolab skills (this repo as a local marketplace)'
 claude plugin marketplace add $Repo
 claude plugin install tolab@tolab-ai
+claude plugin update tolab@tolab-ai
 
 Step 'Global CLAUDE.md'
 $Src  = Join-Path $Repo 'claude\CLAUDE.md'
